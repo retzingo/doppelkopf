@@ -1,11 +1,9 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `doppelkopf:${scope.pathname}:`;
-const cacheName = `${cachePrefix}v5`;
+const cacheName = `${cachePrefix}v6`;
 const entry = new URL('index.html', scope).href;
-const music = new URL('Doppelkopf_Lounge_25s_App.wav', scope).href;
 const assets = [
   'index.html',
-  'Doppelkopf_Lounge_25s_App.wav',
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png',
@@ -29,29 +27,6 @@ self.addEventListener('activate', event => {
   })());
 });
 
-async function serveAudioRange(cached, header) {
-  const match = /^bytes=(\d*)-(\d*)$/i.exec(header.trim());
-  if (!match || (!match[1] && !match[2])) return cached;
-
-  const audio = await cached.blob();
-  const total = audio.size;
-  const first = match[1] ? Number(match[1]) : Math.max(0, total - Number(match[2]));
-  const last = match[1] && match[2] ? Math.min(Number(match[2]), total - 1) : total - 1;
-  if (first < 0 || first >= total || first > last) {
-    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${total}` } });
-  }
-
-  return new Response(audio.slice(first, last + 1), {
-    status: 206,
-    headers: {
-      'Accept-Ranges': 'bytes',
-      'Content-Length': String(last - first + 1),
-      'Content-Range': `bytes ${first}-${last}/${total}`,
-      'Content-Type': audio.type || 'audio/wav',
-    },
-  });
-}
-
 self.addEventListener('fetch', event => {
   const { request } = event;
   const url = new URL(request.url);
@@ -65,10 +40,6 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    const cached = await cache.match(canonical);
-    if (!cached) return fetch(request);
-    const range = request.headers.get('Range');
-    if (canonical === music && range) return serveAudioRange(cached, range);
-    return cached;
+    return await cache.match(canonical) || fetch(request);
   })());
 });
