@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `doppelkopf:${scope.pathname}:`;
-const cacheName = `${cachePrefix}v2`;
+const cacheName = `${cachePrefix}v3`;
 const entry = new URL('index.html', scope).href;
 const assets = [
   'index.html',
