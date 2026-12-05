@@ -1,9 +1,10 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `doppelkopf:${scope.pathname}:`;
-const cacheName = `${cachePrefix}v3`;
+const cacheName = `${cachePrefix}v4`;
 const entry = new URL('index.html', scope).href;
 const assets = [
   'index.html',
+  'Doppelkopf_Lounge_25s_App.wav',
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png',
