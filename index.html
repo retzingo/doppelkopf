@@ -2,124 +2,267 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#0b1730">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<style>*{box-sizing:border-box}body{margin:0;background:#102d25;color:#fff;font:16px system-ui}main{max-width:1000px;margin:auto;padding:20px;text-align:center}button,select{font:inherit;padding:12px;border:0;border-radius:8px;margin:4px;cursor:pointer}button:disabled{opacity:.35;cursor:default}.table{background:#215b43;border:5px solid #759bbd;border-radius:80px;padding:24px;min-height:320px;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:12px}.top{grid-column:1/4}.center{min-height:130px}.hand{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:16px 0}.card{background:#f5faff;color:#161616;width:62px;height:90px;font-size:23px;border:1px solid #ccc;padding:4px;margin:0;box-shadow:0 2px 4px #0005}.red{color:#bd2525}.back{display:inline-block;background:repeating-linear-gradient(45deg,#24476a,#24476a 4px,#527b9d 4px,#527b9d 8px);width:13px;height:30px;border:1px solid white;border-radius:3px}.played{display:inline-block;margin:4px}.played small{display:block;font-size:11px}.notice{color:#dceeff}#log{font-size:13px;color:#c6ddd0;max-height:130px;overflow:auto} @media(max-width:550px){main{padding:10px}.table{padding:12px;border-radius:35px;grid-template-columns:1fr 2fr 1fr}.card{width:44px;height:65px;font-size:18px}.played .card{width:37px;height:53px}.back{width:7px}}#announcements{margin:12px auto 16px;display:grid;gap:6px;max-width:760px}#announcements:empty{display:none}.announcement{font-size:clamp(20px,4vw,30px);font-weight:750;line-height:1.25;color:#fff;padding:3px 8px;overflow-wrap:anywhere}.announcement.contract{color:#c6e5ff}#rules article{text-align:left;line-height:1.6;max-width:760px;margin:20px auto;color:#fff}#rules h2{color:#c6e5ff;margin-top:1.5em}#rules h3{margin-bottom:0}#rules p{margin-top:.5em}#rules table{border-collapse:collapse;width:100%}#rules td,#rules th{border:1px solid #78968a;padding:8px;text-align:left}#rules th{background:#215b43}.rule-table{overflow-x:auto}#rules details{text-align:left;margin:20px auto;max-width:760px}[hidden]{display:none!important}#setup{max-width:510px;margin:clamp(20px,8vh,85px) auto;padding:clamp(22px,5vw,42px);border:1px solid #dce2de;border-radius:26px;background:#fff;color:#202b26;box-shadow:0 12px 40px #0002}body:has(#setup:not([hidden])){background:#f3f5f3}#setup h1{font-size:clamp(27px,6vw,36px);letter-spacing:-.04em;margin:0 0 12px}#setup svg{width:100%;max-width:300px;display:block;margin:auto}#setup .names{font-size:clamp(13px,3vw,16px);line-height:1.6;margin:18px 0;color:#46534c}#setup h2{font-size:21px;margin:24px 0;font-weight:650}#setup button{display:block;width:100%;margin:12px 0 0;padding:16px;border-radius:13px;font-weight:650}#setup .primary{background:#17543c;color:white;font-size:19px}#setup .rulebutton{background:white;border:1px solid #d2d9d4;color:#263a30}#setup button:hover{filter:brightness(.96)}#setup select{display:block;width:100%;margin:10px 0 20px;border:1px solid #d2d9d4;background:#f8faf8;color:#202b26}
-/* Nachtblau und Gold */
-body,body:has(#setup:not([hidden])){background:#0e192b;color:#f5f7fb}#setup{background:#14243b;border-color:#354862;color:#f5f7fb;box-shadow:0 16px 48px #0005}#setup .names{color:#d1dbea}#setup h2{color:#c6e5ff}#setup .primary{background:#c6e5ff;color:#14243b}#setup .rulebutton{background:transparent;border-color:#8493a8;color:#f5f7fb}#setup select{background:#20334f;border-color:#526782;color:#fff}.table{background:#203b60;border-color:#759bbd}#rules th{background:#203b60}#rules td,#rules th{border-color:#526782}#log{color:#c6d5e8}#game button:not(.card),#rules button{background:#c6e5ff;color:#14243b}#game select{background:#20334f;color:#fff}#game .card{background:#f5faff}#game .card.red{color:#bd2525}
-#bid:empty{display:none}#bid h2{font-size:clamp(16px,2.5vw,24px);line-height:1.35;margin:0 0 12px}#bid button{display:block;width:100%;margin:7px 0;background:#c6e5ff;color:#14243b;font-weight:650}#bid button+button{background:transparent;color:#e5f3ff;border:1px solid #c6e5ff}.center{min-width:0} @media(max-width:550px){#bid button{padding:9px 4px;font-size:13px}} 
-#msg.action-required{font-size:clamp(26px,5vw,42px);font-weight:850;color:#c6e5ff;line-height:1.2;margin:16px auto;text-shadow:0 0 12px #80caff66;animation:turnPulse 1.4s ease-in-out infinite}#bid h2{font-weight:800;color:#c6e5ff;animation:turnPulse 1.4s ease-in-out infinite}@keyframes turnPulse{0%,100%{opacity:1}50%{opacity:.42}}@media(prefers-reduced-motion:reduce){#msg.action-required,#bid h2{animation:none}}
+<style>
 
-/* Expanded central trick area */
-#game .table{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:12px;padding:20px 24px;min-height:440px;border-radius:30px;align-items:start}
-#game #top{grid-column:1/-1;grid-row:1;justify-self:center}
-#game #left{grid-column:1;grid-row:3;justify-self:start;text-align:left}
-#game #right{grid-column:2;grid-row:3;justify-self:end;text-align:right}
-#game .center{grid-column:1/-1;grid-row:2;align-self:center;width:100%;min-height:200px}
-#game #trick{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(6px,2vw,20px)}
-#game #trick .played{display:flex;flex-direction:column;align-items:center;margin:0;gap:8px;min-width:0}
-#game #trick .played small{font-size:clamp(13px,2.4vw,22px);font-weight:750;color:#e5f3ff}
-#game #trick .played .card{width:clamp(54px,13vw,120px);height:clamp(80px,18vw,166px);font-size:clamp(23px,5vw,48px);font-weight:700;border-radius:9px}
-#game #top b,#game #left b,#game #right b{font-size:clamp(14px,2vw,19px)}
-#game .table .back{width:clamp(6px,1.3vw,12px);height:25px}
-@media(max-width:550px){#game .table{padding:12px;min-height:340px;gap:8px}#game .center{min-height:150px}#game #trick{gap:5px}#game #trick .played .card{width:clamp(46px,15vw,80px);height:clamp(68px,21vw,112px)}#game #trick .played small{font-size:12px}}
-
-/* Keep the trick clear of the upper player's hand. */
-#game .table{grid-template-rows:auto minmax(min-content,1fr) auto;row-gap:20px}
-#game #top{padding-bottom:8px}
-#game .center{align-self:start;min-height:0;padding:8px 0}
-#game #trick .played .card{width:clamp(47px,11.5vw,104px);height:clamp(70px,16vw,145px);font-size:clamp(21px,4.4vw,42px)}
-@media(max-width:550px){#game .table{row-gap:12px}#game #top{padding-bottom:4px}#game .center{min-height:0;padding:5px 0}#game #trick .played .card{width:clamp(40px,13vw,70px);height:clamp(59px,18.5vw,98px)}}
-
-#lastTrickDialog{background:#14243b;color:#e5f2ff;border:1px solid #c6e5ff;border-radius:18px;padding:24px;width:min(90vw,620px);box-sizing:border-box;text-align:center}#lastTrickDialog::backdrop{background:#0009}#lastTrickCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0}#lastTrickCards .card{display:grid;place-items:center;width:100%;height:auto;aspect-ratio:3/4;font-size:clamp(18px,5vw,36px);box-sizing:border-box;background:white;color:#182638}#lastTrickCards .red{color:#bc2537}#lastTrickCards small{display:block;font-weight:bold;margin-bottom:8px}#lastTrickDialog button{margin-top:12px}
-.announcement.teams{color:#c6e5ff;border-top:1px solid #759bbd;margin-top:8px;padding-top:12px;font-size:clamp(20px,4vw,30px)}
-
-#finalResult{margin:20px auto;max-width:760px;padding:20px 12px;border:1px solid #759bbd;border-radius:18px;background:#1c3554}#finalResult h2{font-size:clamp(28px,6vw,42px);margin:0;color:#c6e5ff;animation:finishPulse 1.6s ease-in-out infinite} @keyframes finishPulse{50%{opacity:.55}} @media(prefers-reduced-motion:reduce){#finalResult h2{animation:none}}.final-eyes{font-size:clamp(36px,8vw,56px);font-weight:800;margin:12px}.final-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.final-team{border:1px solid #759bbd;border-radius:12px;padding:12px 6px;font-size:clamp(17px,4vw,23px)}.final-team strong{display:block;color:#c6e5ff;font-size:1.2em;margin:8px 0}.final-details{font-size:clamp(17px,3.5vw,22px);line-height:1.6;margin-top:16px}#game.ended #announcements .announcement{font-size:14px;font-weight:400;padding:0}#game.ended #announcements{gap:3px}#game.ended #msg{display:none}
-
-
-/* Compact portrait layout for the playing table. */
-@media (max-width: 550px) and (orientation: portrait) {
-  main:has(#game:not([hidden])) { padding: 8px; }
-  #game #status, #game #score { margin: 0 0 6px; font-size: 13px; line-height: 1.25; }
-  #game .table { min-height: 0; gap: 5px; padding: 8px; border-width: 3px; border-radius: 22px; }
-  #game #top { padding: 0; }
-  #game .table .back { height: 15px; vertical-align: middle; }
-  #game .center { min-height: 86px; padding: 0; }
-  #game #trick .played { gap: 3px; }
-  #game #trick .played .card { height: clamp(54px, 16vw, 78px); }
-  #game #msg { min-height: 20px; margin: 5px 0; font-size: 15px; }
-  #game #msg.action-required { font-size: 20px; }
-  #game #msg:empty, #game #actions:empty { display: none; } #game #callPrompt { margin: 5px 0; font-size: 15px; font-weight: 750; }
-  #game #actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-  #game #actions button, #game #next {
-    min-height: 38px; margin: 0; padding: 5px 8px; font-size: 13px;
-  }
-  #game #next { margin-top: 6px; }
-  #game:not(.ended) #announcements { max-height: 76px; overflow-y: auto; margin: 6px 0; gap: 2px; }
-  #game:not(.ended) .announcement { margin: 0; padding: 2px 6px; font-size: 14px; }
-  #game #hand { gap: 4px; margin: 6px 0; }
-  #game #hand:empty { display: none; }
-  #game #hand .card {
-    width: clamp(36px, calc((100vw - 44px) / 7), 48px);
-    height: 58px; padding: 0; font-size: 17px;
-  }
-}
-
-/* Only the welcome screen uses the full viewport width. */
-main:has(#setup:not([hidden]) #welcome:not([hidden])) {
-  max-width: none;
-  padding: 0;
-}
-#setup:has(#welcome:not([hidden])) {
-  max-width: none;
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root { color-scheme: var(--scheme); font-family: var(--ui-font); }
+body {
   margin: 0;
-  padding: clamp(14px, 3vw, 32px) 0;
-  border: 0;
-  border-radius: 0;
+  min-height: 100dvh;
+  background: var(--page);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.45;
 }
-#welcome .welcome-photo {
-  display: block;
-  width: 100%;
-  height: auto;
+main { width: min(100% - 32px, 1080px); margin-inline: auto; padding: 18px 0 32px; }
+button, select { font: inherit; }
+button {
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  background: var(--action-bg);
+  color: var(--action-text);
+  min-height: 44px;
+  padding: 10px 17px;
+  cursor: pointer;
+  font-weight: 720;
+  line-height: 1.15;
+  transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
-#welcome > button {
-  width: calc(100% - 32px);
-  max-width: 430px;
-  margin: 12px auto 0;
+button:active:not(:disabled) { transform: scale(.97); }
+button:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+button:disabled { opacity: .43; cursor: default; }
+@media (hover: hover) {
+  button:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--outline); }
 }
-#setup #welcome h1 {
-  margin: 0 0 clamp(10px, 2vw, 28px);
-  padding: 0 8px;
-  font-size: clamp(32px, 8.8vw, 140px);
-  line-height: 1.06;
+.primary { background: var(--accent); color: var(--accent-ink); }
+.rulebutton { background: var(--surface); color: var(--text); border-color: var(--outline); }
+#welcome, #choices, #game, #rules {
+  animation: view-in .32s ease-out both;
 }
-#setup #welcome .names {
-  width: 67%;
-  margin: clamp(14px, 2.3vw, 35px) auto 0;
-  font-size: clamp(12px, 3.02vw, 72px);
-  font-weight: 650;
-  line-height: 1.28;
-  white-space: nowrap;
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
 }
+#welcome h1, #choices h2, #rules h2, #finalResult h2 {
+  font-family: var(--title-font);
+  font-weight: var(--headline-weight);
+  letter-spacing: var(--headline-spacing);
+}
+#welcome {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--panel-radius);
+  border: 1px solid var(--outline);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+}
+.welcome-copy { padding: clamp(24px, 5vw, 58px); min-width: 0; }
+#welcome h1 { margin: 0; font-size: clamp(2.2rem, 5.3vw, 4.9rem); line-height: .96; }
+#welcome .names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: clamp(.85rem, 1.5vw, 1.1rem);
+}
+#welcome .names span { white-space: nowrap; }
+#welcome .names span + span::before { content: '·'; margin-right: 9px; color: var(--accent-soft); }
+#welcome h2 {
+  width: fit-content;
+  margin: 17px 0 22px;
+  color: var(--accent-soft);
+  font: 720 .84rem/1.35 var(--ui-font);
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+.welcome-photo { display: block; width: 100%; height: auto; }
+.welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.welcome-actions button:first-child { min-width: 112px; }
+#choices:not([hidden]) {
+  display: grid;
+  gap: 13px;
+  width: min(100%, 470px);
+  margin: clamp(12px, 11vw, 110px) auto 0;
+  padding: clamp(21px, 5vw, 39px);
+  border-radius: var(--panel-radius);
+  border: 1px solid var(--outline);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+}
+#choices h2 { margin: 0 0 4px; font-size: clamp(28px, 5vw, 39px); line-height: 1.07; }
+#choices label { display: grid; gap: 6px; font-size: .87rem; font-weight: 690; color: var(--muted); }
+#choices select {
+  display: block; width: 100%; padding: 11px 12px; min-height: 46px; border-radius: var(--control-radius);
+  color: var(--text); background: var(--raised); border: 1px solid var(--outline);
+}
+#game { max-width: 900px; margin-inline: auto; text-align: center; }
+#status, #score { margin: 0 0 6px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#status {
+  color: var(--text); font-weight: 740; padding: 9px 13px; border-radius: var(--control-radius); border: 1px solid var(--outline);
+  background: var(--surface);
+}
+#score { font-size: .84rem; padding: 0 5px; }
+#game .table {
+  border: 1px solid var(--table-line); border-radius: var(--table-radius);
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'north north' 'center center' 'west east';
+  gap: clamp(6px, 1.7vw, 16px); min-width: 0;
+  padding: clamp(10px, 2.4vw, 24px);
+  color: var(--table-text); background: var(--table);
+  box-shadow: var(--table-shadow);
+}
+#top { grid-area: north; justify-self: center; }
+#left { grid-area: west; text-align: left; }
+#right { grid-area: east; text-align: right; }
+#left, #right, #top { min-width: 0; font-size: clamp(11px, 2.7vw, 15px); line-height: 1.33; }
+#game .back {
+  display: inline-block; vertical-align: middle;
+  width: clamp(6px, 1.55vw, 12px); height: clamp(15px, 2.7vw, 25px);
+  border: 1px solid var(--table-line); border-radius: 3px; background: var(--back);
+}
+#game .center {
+  grid-area: center; align-self: center; width: 100%; min-width: 0;
+  min-height: clamp(82px, 14vw, 170px); display: grid; align-items: center;
+}
+#bid:empty { display: none; }
+#bid {
+  margin: 0 auto; max-width: 540px; width: 100%; background: var(--bid-bg);
+  border: 1px solid var(--table-line); border-radius: var(--control-radius);
+  padding: clamp(8px, 2vw, 17px);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px;
+}
+#bid h2 { flex: 0 0 100%; margin: 0 0 4px; color: var(--table-text); font-size: clamp(.95rem, 2.8vw, 1.35rem); line-height: 1.22; }
+#bid button { min-height: 38px; padding: 7px 10px; font-size: .85rem; }
+#bid button:first-of-type { background: var(--accent); color: var(--accent-ink); }
+#trick { display: flex; flex-wrap: nowrap; gap: clamp(4px, 1.6vw, 18px); justify-content: center; min-width: 0; }
+.played { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.played small { color: var(--table-text); font-size: clamp(.66rem, 2.55vw, .95rem); font-weight: 690; }
+.card {
+  display: grid; place-items: center; border-radius: var(--card-radius);
+  border: 1px solid var(--card-line); background: var(--card-bg);
+  color: var(--card-ink); font-weight: 840; line-height: 1;
+  box-shadow: var(--card-shadow); font-variant-numeric: tabular-nums; padding: 0;
+}
+.card.red { color: var(--red); }
+#trick .card {
+  width: clamp(36px, 13vw, 94px); height: clamp(48px, 16vw, 126px);
+  font-size: clamp(1.05rem, 4.6vw, 2.5rem);
+}
+#msg, #callPrompt { margin: 7px 0; color: var(--text); font-weight: 690; min-height: 0; }
+#msg:empty, #actions:empty, #announcements:empty, #hand:empty { display: none; }
+#msg.action-required, #callPrompt { color: var(--accent-soft); }
+#msg.action-required { font-size: clamp(1rem, 3.8vw, 1.4rem); }
+#callPrompt { font-size: clamp(.94rem, 3.45vw, 1.18rem); }
+#actions { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
+#actions button { font-size: .8rem; min-height: 37px; padding: 7px 10px; }
+#actions button:not(:disabled):first-child { color: var(--accent-ink); background: var(--accent); }
+#next, #returnHome { margin: 7px 2px 0; background: var(--accent); color: var(--accent-ink); }
+#announcements {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
+  margin: 7px 0; overflow-y: auto; max-height: 88px;
+}
+.announcement {
+  padding: 4px 9px; border-radius: 20px; border: 1px solid var(--outline); background: var(--raised);
+  color: var(--text); font-size: clamp(.75rem, 2.8vw, .93rem);
+}
+.announcement.contract, .announcement.teams { color: var(--accent-soft); font-weight: 730; }
+#hand {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(4px, .75vw, 8px);
+  padding: 8px 4px; margin: 7px auto;
+  border-radius: var(--control-radius); background: var(--surface); border: 1px solid var(--outline);
+}
+#hand .card {
+  width: clamp(36px, calc((100vw - 68px) / 6), 59px);
+  height: clamp(50px, 13.5vw, 79px);
+  font-size: clamp(1rem, 3.7vw, 1.38rem);
+}
+#hand .card:disabled { opacity: .48; }
+#finalResult {
+  margin: 12px auto; max-width: 720px; padding: clamp(14px, 3vw, 28px);
+  border-radius: var(--panel-radius); border: 1px solid var(--outline); background: var(--surface); box-shadow: var(--panel-shadow);
+}
+#finalResult h2 { margin: 0; font-size: clamp(1.45rem, 5vw, 2.55rem); color: var(--accent-soft); }
+.final-eyes { margin: 3px 0 9px; font-size: clamp(1.75rem, 6vw, 3.4rem); font-weight: 820; font-variant-numeric: tabular-nums; }
+.final-teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.final-team { padding: 10px 6px; border-radius: var(--control-radius); border: 1px solid var(--outline); background: var(--raised); overflow-wrap: anywhere; }
+.final-team strong { display: block; margin: 5px 0; color: var(--accent-soft); }
+.final-details { margin-top: 12px; color: var(--muted); }
+#game.ended #msg { display: none; }
+#rules { max-width: 840px; margin: auto; }
+#rules article, #rules details {
+  padding: clamp(17px, 4vw, 39px); margin: 12px 0; border: 1px solid var(--outline);
+  border-radius: var(--panel-radius); background: var(--surface); 
+}
+#rules article { line-height: 1.65; }
+#rules h2 { margin: 1.15em 0 .2em; color: var(--accent-soft); line-height: 1.15; }
+#rules h2:first-child { margin-top: 0; font-size: clamp(1.55rem, 4.5vw, 2.6rem); }
+#rules h3 { margin-bottom: 0; }
+#rules p { margin-top: .32em; }
+#rules summary { cursor: pointer; font-weight: 730; }
+.rule-table { overflow-x: auto; }
+#rules table { border-collapse: collapse; width: 100%; }
+#rules th, #rules td { border: 1px solid var(--outline); padding: 7px 8px; text-align: left; }
+#rules th { background: var(--raised); color: var(--text); }
+#lastTrickDialog {
+  width: min(92vw, 620px); border: 1px solid var(--outline); border-radius: var(--panel-radius);
+  background: var(--surface); color: var(--text); text-align: center; padding: clamp(13px, 3vw, 26px);
+}
+#lastTrickDialog::backdrop { background: #070a0ac7; }
+#lastTrickCards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 10px 0; }
+#lastTrickCards .card { width: 100%; height: auto; aspect-ratio: 3/4; font-size: clamp(1rem, 5vw, 2rem); margin-top: 4px; }
+#lastTrickCards small { font-weight: 700; }
 @media (max-width: 550px) {
-  #setup #welcome .names {
-    width: 94%;
-    font-size: clamp(11px, 4vw, 22px);
-  }
-}
-#setup #welcome h2 {
-  margin: clamp(14px, 2.4vw, 36px) 8px;
-  font-size: clamp(29px, 5vw, 80px);
-  line-height: 1.1;
-  color: #fff;
-  animation: welcome-title-pulse 1.5s ease-in-out infinite;
-}
-@keyframes welcome-title-pulse {
-  0%, 100% { color: #c6d8ec; text-shadow: none; }
-  50% { color: #fff; text-shadow: 0 0 .30em #fff9; }
+  main { width: calc(100% - 20px); padding: 10px 0 20px; }
+  .welcome-copy { padding: 22px 18px; }
+  .welcome-actions { flex-direction: column; }
+  .welcome-actions button { min-height: 44px }
+  #game .table { gap: 7px; padding: 8px; }
+  #game #status { font-size: .84rem; margin-bottom: 5px; padding: 6px 7px; }
+  #game #score { font-size: .72rem; }
+  #hand { padding: 5px 3px; margin: 5px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #setup #welcome h2 { animation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-</style><main><section id="setup"><div id="welcome"><h1>Doppelkopfrunde</h1><img class="welcome-photo" width="1670" height="941" alt="Doppelkopfrunde an einem Holztisch" src="./Kartenrunde.jpg"><p class="names">Ingo · Michael · Urban · Berthold · Guido</p><h2>Trainings-App</h2><button class="primary" onclick="document.getElementById('welcome').hidden=true;document.getElementById('choices').hidden=false;playStartMusic()">Start</button><button class="rulebutton" onclick="showRules(true)">▤ &nbsp; Hier geht es zum Regelwerk</button></div><div id="choices" hidden><h2>Spiel auswählen</h2><label>Ich spiele als <select id="who"></select></label><select id="mode"><option>Schnelles Spiel</option><option>Drei Spiele</option><option>Halber Pott</option><option>Ganzer Pott</option></select><button class="primary" onclick="start()">Spiel starten</button><button class="rulebutton" onclick="document.getElementById('choices').hidden=true;document.getElementById('welcome').hidden=false">Zurück</button></div></section><section id="game" hidden><p id="status"></p><p id="score"></p><div class="table"><div class="top" id="top"></div><div id="left"></div><div class="center"><div id="bid"></div><div id="trick"></div></div><div id="right"></div></div><p id="msg" role="status" aria-live="polite"></p><section id="finalResult" hidden aria-live="polite"></section><p id="callPrompt" role="status" hidden></p><div id="actions"></div><div id="announcements" aria-live="polite"></div><div class="hand" id="hand"></div><button id="next" onclick="advance()">Weiter</button><button id="returnHome" hidden onclick="returnToStart()">Startseite</button></section><section id="rules" hidden><button onclick="showRules(false)">Zurück zur Startseite</button><article><h2>Regelwerk Doppelkopfrunde</h2><p>Ingo, Michael, Urban, Berthold und Guido · 2. Dezember 2026</p><p>Gemeinsame Prüffassung der vereinbarten Regeln.</p><h2>1. Spielgrundlagen</h2><h3>1.1 Spieler und Geber</h3><p>Die Runde besteht aus Ingo, Urban, Berthold, Michael (Micha) und Guido. Vier Spieler spielen, der fünfte gibt und setzt aus. Der Geber wechselt im Uhrzeigersinn. Es wird gemischt und abgehoben.</p><h3>1.2 Karten und Augen</h3><p>48 Karten einschließlich Neunen, jede Karte zweimal. Jeder aktive Spieler erhält zwölf Karten. Ein Spiel umfasst zwölf Stiche. Augenwerte: Ass 11, Zehn 10, König 4, Dame 3, Bube 2, Neun 0. Insgesamt 240 Augen.</p><h3>1.3 Stichablauf</h3><p>Die angespielte Farbe bzw. Trumpf muss bedient werden, sofern vorhanden. Andernfalls darf eine andere Karte gespielt werden. Der höchste Trumpf gewinnt; ohne Trumpf gewinnt die höchste Karte der angespielten Farbe. Der Stichgewinner spielt zum nächsten Stich aus. Bei gleichrangigen Karten gilt grundsätzlich die zuerst gespielte Karte; Ausnahme siehe 2.5.</p><h2>2. Normalspiel</h2><h3>2.1 Parteien</h3><p>Die beiden Spieler mit den Kreuz-Damen bilden eine Partei, die beiden Spieler ohne Kreuz-Dame die andere. Kontra und Re sind Ansagen und keine Bezeichnungen für die Parteien.</p><h3>2.2 Fehlfarben</h3><p>Kreuz, Pik und Herz sind Fehlfarben. Innerhalb einer Fehlfarbe gilt: Ass, Zehn, König, Neun. Die Herz-Zehn ist Trumpf und gehört nicht zur Fehlfarbe Herz.</p><h3>2.3 Hochzeit</h3><p>Wer beide Kreuz-Damen besitzt, kann Hochzeit anmelden. Der erste Fremde geht mit: Der erste andere Spieler, der innerhalb der ersten drei Stiche einen Stich gewinnt, wird Partner. Gewinnt der Hochzeitsspieler alle drei Stiche selbst, spielt er alleine gegen die drei anderen Spieler. Ohne offene Hochzeitsansage handelt es sich um ein stilles Solo.</p><h3>2.4 Trumpfreihenfolge (hoch nach niedrig)</h3><p>Herz-Zehnen; Damen in Kreuz, Pik, Herz, Karo; Buben in Kreuz, Pik, Herz, Karo; Karo-Ass, Karo-Zehn, Karo-König, Karo-Neun. Angesagte Schweinchen stehen darüber.</p><h3>2.5 Besprochene Herz-Zehn-Regel</h3><p>Treffen beide Herz-Zehnen in einem Stich aufeinander, gewinnt in den Stichen 1 bis 11 die zweite Herz-Zehn. Im letzten Stich gewinnt die erste Herz-Zehn. Ein höherer Trumpf hat Vorrang.</p><h3>2.6 Schweinchen</h3><p>Wer beide Karo-Asse besitzt, kann beim ersten Ausspielen eines Karo-Asses „Schweinchen“ ansagen. Beide Karo-Asse werden dadurch zu den höchsten Trümpfen. Ohne Ansage bleiben sie normale Trümpfe.</p><h2>3. Soli und Pflichtsoli</h2><h3>3.1 Grundsatz</h3><p>Ein Solospieler spielt gegen drei Gegenspieler. Der Solospieler spielt zum ersten Stich aus. Das gilt für freiwillige Soli, Pflichtsoli und stille Soli. Ab dem zweiten Stich spielt der Gewinner des vorherigen Stichs aus. Die drei Gegenspieler bilden eine gemeinsame Partei und geben Ansagen nicht mehrfach individuell ab.</p><h3>3.2 Freiwillige Soli</h3><p>Ein freiwilliges Solo kann als Vorbehalt angemeldet werden.</p><h3>3.3 Soloarten</h3><p>Farbsoli: Karo, Herz, Pik und Kreuz. Daneben Buben-Solo, Damen-Solo und Königs-Solo. Trumpf-Solo entspricht Karo-Solo. Bei Farbsoli bleiben Herz-Zehnen, Damen und Buben in der Reihenfolge gemäß 2.4 Trumpf; danach folgen Ass, Zehn, König und Neun der gewählten Farbe, soweit nicht bereits Trumpf. Die Herz-Zehn-Regel gemäß 2.5 gilt auch hier. Die beiden Asse der gewählten Trumpffarbe werden durch Ansage beim ersten Ausspielen eines dieser Asse zu Schweinchen und stehen über den Herz-Zehnen. Bei Buben-, Damen- und Königssoli ist nur der jeweilige Kartenrang Trumpf (Kreuz, Pik, Herz, Karo).</p><h3>3.4 Pflichtsoli</h3><p>Jeder Spieler muss pro Pott-Hälfte mindestens ein Pflichtsolo absolvieren. Sind bei weniger als 50 Punkten noch Pflichtsoli der ersten Hälfte offen, werden diese fällig. Bei null Punkten werden ausstehende Pflichtsoli der zweiten Hälfte fällig.</p><h3>3.5 Solo-Überbieten</h3><p>Der nächste Spieler in der Reihenfolge, der noch kein Pflichtsolo gespielt hat, muss ein Solo spielen. Nachfolgende Spieler mit offenem Pflichtsolo dürfen mit einem höherwertigen Solo überbieten. Beispiel: Damen-Solo überbietet Buben-Solo. Ohne Überbieten spielt der ursprünglich verpflichtete Spieler. Aufsteigende Rangfolge: Karo-Solo, Herz-Solo, Pik-Solo, Kreuz-Solo, Buben-Solo, Damen-Solo, Königs-Solo.</p><h2>4. Ansagen</h2><h3>4.1 Kontra-/Re-Ansagen</h3><p>Kontra muss angesagt werden, bevor die erste Karte des zweiten Stichs liegt. Re ist erst nach einem Kontra zulässig und muss angesagt werden, bevor die erste Karte des dritten Stichs liegt. Für beide Ansagepausen bleiben alle vier Karten des abgeschlossenen Stichs auf dem Tisch. Kontra verdoppelt den Spielwert; Re verdoppelt erneut. Die besondere Re-Frist bei einer Hochzeit ist noch zu klären (siehe 7).</p><h3>4.2 Ergebnisansagen und Fristen</h3><p>Mit einer Ergebnisansage kündigt eine Partei an, dass die Gegner eine bestimmte Augenzahl nicht erreichen bzw. keinen Stich machen.</p><div class="rule-table"><table><tr><th>Ergebnisansage</th><th>Gegnerisches Ergebnis</th><th>Spätestens bei</th></tr><tr><td>Keine 90 / Keine neun</td><td>unter 90 Augen</td><td>8 Handkarten</td></tr><tr><td>Keine 60 / Keine sechs</td><td>unter 60 Augen</td><td>5 Handkarten</td></tr><tr><td>Keine 30 / Keine drei</td><td>unter 30 Augen</td><td>2 Handkarten</td></tr><tr><td>Schwarz</td><td>kein Stich</td><td>1 Handkarte</td></tr></table></div><h3>4.3 Zeitpunkt und Voraussetzungen</h3><p>Eine Ergebnisansage setzt ein eigenes Kontra oder Re der jeweiligen Partei voraus. Die Reihenfolge ist zwingend: Kontra oder Re → Keine 90 → Keine 60 → Keine 30 → Schwarz. Sobald eine Partei Keine 90 angesagt hat, darf ausschließlich diese Partei weitere Ergebnisansagen machen. Die Gegenpartei darf keine Ergebnisansage machen. Keine Stufe darf übersprungen werden. Die Fristen gemäß 4.2 sind einzuhalten.</p><h2>5. Sonderfälle</h2><h3>Armut</h3><p>Armut liegt bei höchstens drei Trümpfen oder vier Trümpfen mit mindestens zwei unterhalb des Karo-Buben vor. Die Anmeldung ist freiwillig. Die Mitspieler werden im Uhrzeigersinn gefragt. Der erste Annehmende erhält sämtliche Trümpfe und gibt gleich viele beliebige Karten zurück. Beide bilden eine Partei. Lehnt jeder ab, wird neu gegeben.</p><h3>5.1 Fünf Neunen</h3><p>Hat ein Spieler fünf Neunen auf der Hand und niemand meldet einen Vorbehalt oder ein Solo an, darf er die fünf Neunen offen auf den Tisch legen. Das Spiel endet sofort; es wird neu gegeben.</p><h3>5.2 Spaltarsch und Bockrunden</h3><p>Bei 120 zu 120 Augen endet das Spiel unentschieden. Beide Parteien erhalten null Spielpunkte, unabhängig von Ansagen und Sonderpunkten. In den drei nachfolgenden Spielen wird das vollständig errechnete Punktergebnis einschließlich Sonderpunkten jeweils verdoppelt. Beispiel: Aus 20 Punkten werden 40 Punkte.</p><h2>6. Punkte und Pott</h2><h3>6.1 Grundwertung</h3><p>Für den Sieg und jede weitere erreichte Ergebnisstufe zählt jeweils ein Punkt, auch ohne Ansagen: Sieg (Gegner unter 120 Augen) = 1 Punkt; Keine 90 = 2 Punkte; Keine 60 = 3 Punkte; Keine 30 = 4 Punkte; Schwarz (kein Stich) = 5 Punkte. Bei 120 zu 120 gilt 5.2.</p><h3>6.2 Ergebnisansagen und Verdopplung</h3><p>Jede erfüllte Ergebnisansage zählt zusätzlich zur erreichten Ergebnisstufe einen Punkt. Kontra verdoppelt die Summe, Re verdoppelt erneut. Beispiel ohne Ergebnisansagen: Keine 30 ergibt vier Punkte, mit Kontra acht, mit Kontra und Re 16 Punkte. Bei zusätzlich erfüllten Ergebnisansagen Keine 90, Keine 60 und Keine 30 ergeben sich sieben Punkte vor Verdopplung (vier Ergebnispunkte plus drei Ansagepunkte). Eine nicht erfüllte Ergebnisansage führt zum Spielverlust unabhängig von der Augenmehrheit. Nur Verlierer erhalten Negativpunkte in Höhe des Spielwerts; Gewinner und Geber erhalten null. Vorläufig gilt bei einer verfehlten Ergebnisansage mindestens ein Punkt je angesagter Stufe plus Grundpunkt, vor Verdopplung; bei beidseitig verfehlten Ansagen entscheidet die Augenmehrheit. Die genaue Wertung dieser Sonderfälle und die bisherige Zusatzwertung erfüllter Ansagen sind noch abzugleichen.</p><h3>6.3 Sonderpunkte</h3><p>Fuchs gefangen: 1 Punkt für ein gefangenes gegnerisches Ass der Trumpffarbe (im Normalspiel Karo-Ass; bei Farbsoli das jeweilige Farbass, siehe Prüfliste). Doppelkopf: 1 Punkt für einen Stich mit mindestens 40 Augen. Karlchen: 1 Punkt für den Gewinn des letzten Stichs mit einem Kreuz-Buben. Sonderpunkte gelten im Normalspiel und bei Farbsoli, nicht bei Buben-, Damen- oder Königssoli. Sie werden nach den Verdopplungen durch Kontra und Re addiert. Bei Bockrunden wird danach das gesamte Ergebnis verdoppelt.</p><h3>6.4 Pott</h3><p>Der Pott beginnt mit 100 Punkten und besteht aus zwei Hälften. Es gibt keine feste Spielanzahl. Sind die Schwellen erreicht, wird weitergespielt, bis alle Pflichtsoli der jeweiligen Hälfte erledigt sind. Erst nach Abschluss der zweiten Hälfte beginnt der nächste Pott. Die genaue Abzugs- und Abrechnungsformel ist noch nicht abschließend festgelegt.</p><h2>7. Prüfliste für unsere Doppelkopfrunde</h2><p>1. Fuchs beim Farbsolo: Gilt bei einem Farbsolo das Ass der jeweiligen Trumpffarbe ebenfalls als Fuchs und wird das Fangen dieses Asses mit einem Sonderpunkt gewertet?</p><p>2. Wie ist die Re-Frist bei einer Hochzeit? Muss Re unmittelbar nach dem Kontra des Hochzeitsspielers gesagt werden, also noch bevor die erste Karte gespielt wurde, oder ist ein Re auch zu einem späteren Zeitpunkt möglich?</p></article><details><summary>Vorläufige Regeln</summary>Re bei Hochzeit: normale Frist, Parteizugehörigkeit vorläufig. Nicht erfüllte Ergebnisansagen führen zum Spielverlust; die genaue Punktehöhe bleibt vorläufig. Pott: Abzug des absoluten Spielwerts; persönliche Abrechnung vorläufig. Überlappende Bockrunden werden angehängt. Fuchs beim Farbsolo: Farbass.</details><button onclick="showRules(false)">Zurück zur Startseite</button></section></main><dialog id="lastTrickDialog" aria-labelledby="lastTrickTitle"><h2 id="lastTrickTitle">Letzter Stich</h2><div id="lastTrickCards"></div><p id="lastTrickResult"></p><button onclick="$('lastTrickDialog').close()">Schließen</button></dialog><audio id="gameSpeech" preload="none"></audio><audio id="startMusic" preload="auto" loop crossorigin="anonymous" src="./Doppelkopf_Nachtlounge_mit_Ausklang.wav"></audio><script>
+
+:root {
+  --scheme: dark; --ui-font: ui-sans-serif, system-ui, sans-serif; --title-font: var(--ui-font);
+  --headline-weight: 790; --headline-spacing: -.048em; --control-radius: 20px; --panel-radius: 30px;
+  --page: radial-gradient(ellipse at 87% 0%, #163449, transparent 56%), #080e17;
+  --surface: #111d2b; --raised: #1a2a3a; --text: #f0f7ff; --muted: #becfe1;
+  --outline: #38536a; --accent: #a7f3ff; --accent-ink: #09262d; --accent-soft: #a7f3ff;
+  --focus: #7eedff; --action-bg: #263a50; --action-text: #f5f9ff;
+  --panel-shadow: 0 16px 44px #040a1480;
+  --table: radial-gradient(ellipse at 50% 62%, #24546a 0%, #17374b 56%, #162837 100%);
+  --table-radius: 65px; --table-line: #537c92; --table-text: #eef9ff; --bid-bg: #101f2cdf;
+  --table-shadow: inset 0 0 35px #06172480;
+  --back: repeating-linear-gradient(45deg, #17384c 0 3px, #4a7990 3px 6px);
+  --card-bg: linear-gradient(150deg,#fff,#e4f2ff); --card-ink: #0c192a; --red: #a9183a;
+  --card-line: #b7cfde; --card-radius: 10px; --card-shadow: 0 3px 9px #060e2361;
+}
+#welcome { width: min(100%, 730px); margin: 6px auto 0; grid-template-columns: minmax(0,1fr); }
+.welcome-photo { grid-row: 1; aspect-ratio: 2.2; object-fit: cover; }
+.welcome-copy { text-align: center; padding: 25px 20px 29px; }
+#welcome h2 { margin-inline: auto; }
+#welcome .names, .welcome-actions { justify-content: center; }
+#welcome .names { gap: 5px; }
+#welcome .names span {
+  padding: 4px 8px; color: var(--text); background: var(--raised);
+  border: 1px solid var(--outline); border-radius: 20px; font-size: .82rem;
+}
+#welcome .names span + span::before { content: none; }
+#game #status { display: inline-block; }
+#game .table { margin-top: 4px; }
+#hand { border-radius: 22px; }
+@media (max-width: 550px) {
+  #welcome { margin-top: 0; }
+  .welcome-photo { aspect-ratio: 1.82; }
+  #game .table { border-radius: 28px; }
+}
+</style><main><section id="setup"><div id="welcome"><div class="welcome-copy"><h1>Doppelkopfrunde</h1><p class="names"><span>Ingo</span><span>Michael</span><span>Urban</span><span>Berthold</span><span>Guido</span></p><h2>Trainings-App</h2><div class="welcome-actions"><button class="primary" onclick="document.getElementById('welcome').hidden=true;document.getElementById('choices').hidden=false;playStartMusic()">Start</button><button class="rulebutton" onclick="showRules(true)">▤ &nbsp; Hier geht es zum Regelwerk</button></div></div><img class="welcome-photo" width="1670" height="941" alt="Doppelkopfrunde an einem Holztisch" src="./Kartenrunde.jpg"></div><div id="choices" hidden><h2>Spiel auswählen</h2><label>Ich spiele als <select id="who"></select></label><label>Spielmodus<select id="mode"><option>Schnelles Spiel</option><option>Drei Spiele</option><option>Halber Pott</option><option>Ganzer Pott</option></select></label><button class="primary" onclick="start()">Spiel starten</button><button class="rulebutton" onclick="document.getElementById('choices').hidden=true;document.getElementById('welcome').hidden=false">Zurück</button></div></section><section id="game" hidden><p id="status"></p><p id="score"></p><div class="table"><div class="top" id="top"></div><div id="left"></div><div class="center"><div id="bid"></div><div id="trick"></div></div><div id="right"></div></div><p id="msg" role="status" aria-live="polite"></p><section id="finalResult" hidden aria-live="polite"></section><p id="callPrompt" role="status" hidden></p><div id="actions"></div><div id="announcements" aria-live="polite"></div><div class="hand" id="hand"></div><button id="next" onclick="advance()">Weiter</button><button id="returnHome" hidden onclick="returnToStart()">Startseite</button></section><section id="rules" hidden><button onclick="showRules(false)">Zurück zur Startseite</button><article><h2>Regelwerk Doppelkopfrunde</h2><p>Ingo, Michael, Urban, Berthold und Guido · 2. Dezember 2026</p><p>Gemeinsame Prüffassung der vereinbarten Regeln.</p><h2>1. Spielgrundlagen</h2><h3>1.1 Spieler und Geber</h3><p>Die Runde besteht aus Ingo, Urban, Berthold, Michael (Micha) und Guido. Vier Spieler spielen, der fünfte gibt und setzt aus. Der Geber wechselt im Uhrzeigersinn. Es wird gemischt und abgehoben.</p><h3>1.2 Karten und Augen</h3><p>48 Karten einschließlich Neunen, jede Karte zweimal. Jeder aktive Spieler erhält zwölf Karten. Ein Spiel umfasst zwölf Stiche. Augenwerte: Ass 11, Zehn 10, König 4, Dame 3, Bube 2, Neun 0. Insgesamt 240 Augen.</p><h3>1.3 Stichablauf</h3><p>Die angespielte Farbe bzw. Trumpf muss bedient werden, sofern vorhanden. Andernfalls darf eine andere Karte gespielt werden. Der höchste Trumpf gewinnt; ohne Trumpf gewinnt die höchste Karte der angespielten Farbe. Der Stichgewinner spielt zum nächsten Stich aus. Bei gleichrangigen Karten gilt grundsätzlich die zuerst gespielte Karte; Ausnahme siehe 2.5.</p><h2>2. Normalspiel</h2><h3>2.1 Parteien</h3><p>Die beiden Spieler mit den Kreuz-Damen bilden eine Partei, die beiden Spieler ohne Kreuz-Dame die andere. Kontra und Re sind Ansagen und keine Bezeichnungen für die Parteien.</p><h3>2.2 Fehlfarben</h3><p>Kreuz, Pik und Herz sind Fehlfarben. Innerhalb einer Fehlfarbe gilt: Ass, Zehn, König, Neun. Die Herz-Zehn ist Trumpf und gehört nicht zur Fehlfarbe Herz.</p><h3>2.3 Hochzeit</h3><p>Wer beide Kreuz-Damen besitzt, kann Hochzeit anmelden. Der erste Fremde geht mit: Der erste andere Spieler, der innerhalb der ersten drei Stiche einen Stich gewinnt, wird Partner. Gewinnt der Hochzeitsspieler alle drei Stiche selbst, spielt er alleine gegen die drei anderen Spieler. Ohne offene Hochzeitsansage handelt es sich um ein stilles Solo.</p><h3>2.4 Trumpfreihenfolge (hoch nach niedrig)</h3><p>Herz-Zehnen; Damen in Kreuz, Pik, Herz, Karo; Buben in Kreuz, Pik, Herz, Karo; Karo-Ass, Karo-Zehn, Karo-König, Karo-Neun. Angesagte Schweinchen stehen darüber.</p><h3>2.5 Besprochene Herz-Zehn-Regel</h3><p>Treffen beide Herz-Zehnen in einem Stich aufeinander, gewinnt in den Stichen 1 bis 11 die zweite Herz-Zehn. Im letzten Stich gewinnt die erste Herz-Zehn. Ein höherer Trumpf hat Vorrang.</p><h3>2.6 Schweinchen</h3><p>Wer beide Karo-Asse besitzt, kann beim ersten Ausspielen eines Karo-Asses „Schweinchen“ ansagen. Beide Karo-Asse werden dadurch zu den höchsten Trümpfen. Ohne Ansage bleiben sie normale Trümpfe.</p><h2>3. Soli und Pflichtsoli</h2><h3>3.1 Grundsatz</h3><p>Ein Solospieler spielt gegen drei Gegenspieler. Der Solospieler spielt zum ersten Stich aus. Das gilt für freiwillige Soli, Pflichtsoli und stille Soli. Ab dem zweiten Stich spielt der Gewinner des vorherigen Stichs aus. Die drei Gegenspieler bilden eine gemeinsame Partei und geben Ansagen nicht mehrfach individuell ab.</p><h3>3.2 Freiwillige Soli</h3><p>Ein freiwilliges Solo kann als Vorbehalt angemeldet werden.</p><h3>3.3 Soloarten</h3><p>Farbsoli: Karo, Herz, Pik und Kreuz. Daneben Buben-Solo, Damen-Solo und Königs-Solo. Trumpf-Solo entspricht Karo-Solo. Bei Farbsoli bleiben Herz-Zehnen, Damen und Buben in der Reihenfolge gemäß 2.4 Trumpf; danach folgen Ass, Zehn, König und Neun der gewählten Farbe, soweit nicht bereits Trumpf. Die Herz-Zehn-Regel gemäß 2.5 gilt auch hier. Die beiden Asse der gewählten Trumpffarbe werden durch Ansage beim ersten Ausspielen eines dieser Asse zu Schweinchen und stehen über den Herz-Zehnen. Bei Buben-, Damen- und Königssoli ist nur der jeweilige Kartenrang Trumpf (Kreuz, Pik, Herz, Karo).</p><h3>3.4 Pflichtsoli</h3><p>Jeder Spieler muss pro Pott-Hälfte mindestens ein Pflichtsolo absolvieren. Sind bei weniger als 50 Punkten noch Pflichtsoli der ersten Hälfte offen, werden diese fällig. Bei null Punkten werden ausstehende Pflichtsoli der zweiten Hälfte fällig.</p><h3>3.5 Solo-Überbieten</h3><p>Der nächste Spieler in der Reihenfolge, der noch kein Pflichtsolo gespielt hat, muss ein Solo spielen. Nachfolgende Spieler mit offenem Pflichtsolo dürfen mit einem höherwertigen Solo überbieten. Beispiel: Damen-Solo überbietet Buben-Solo. Ohne Überbieten spielt der ursprünglich verpflichtete Spieler. Aufsteigende Rangfolge: Karo-Solo, Herz-Solo, Pik-Solo, Kreuz-Solo, Buben-Solo, Damen-Solo, Königs-Solo.</p><h2>4. Ansagen</h2><h3>4.1 Kontra-/Re-Ansagen</h3><p>Kontra muss angesagt werden, bevor die erste Karte des zweiten Stichs liegt. Re ist erst nach einem Kontra zulässig und muss angesagt werden, bevor die erste Karte des dritten Stichs liegt. Für beide Ansagepausen bleiben alle vier Karten des abgeschlossenen Stichs auf dem Tisch. Kontra verdoppelt den Spielwert; Re verdoppelt erneut. Die besondere Re-Frist bei einer Hochzeit ist noch zu klären (siehe 7).</p><h3>4.2 Ergebnisansagen und Fristen</h3><p>Mit einer Ergebnisansage kündigt eine Partei an, dass die Gegner eine bestimmte Augenzahl nicht erreichen bzw. keinen Stich machen.</p><div class="rule-table"><table><tr><th>Ergebnisansage</th><th>Gegnerisches Ergebnis</th><th>Spätestens bei</th></tr><tr><td>Keine 90 / Keine neun</td><td>unter 90 Augen</td><td>8 Handkarten</td></tr><tr><td>Keine 60 / Keine sechs</td><td>unter 60 Augen</td><td>5 Handkarten</td></tr><tr><td>Keine 30 / Keine drei</td><td>unter 30 Augen</td><td>2 Handkarten</td></tr><tr><td>Schwarz</td><td>kein Stich</td><td>1 Handkarte</td></tr></table></div><h3>4.3 Zeitpunkt und Voraussetzungen</h3><p>Eine Ergebnisansage setzt ein eigenes Kontra oder Re der jeweiligen Partei voraus. Die Reihenfolge ist zwingend: Kontra oder Re → Keine 90 → Keine 60 → Keine 30 → Schwarz. Sobald eine Partei Keine 90 angesagt hat, darf ausschließlich diese Partei weitere Ergebnisansagen machen. Die Gegenpartei darf keine Ergebnisansage machen. Keine Stufe darf übersprungen werden. Die Fristen gemäß 4.2 sind einzuhalten.</p><h2>5. Sonderfälle</h2><h3>Armut</h3><p>Armut liegt bei höchstens drei Trümpfen oder vier Trümpfen mit mindestens zwei unterhalb des Karo-Buben vor. Die Anmeldung ist freiwillig. Die Mitspieler werden im Uhrzeigersinn gefragt. Der erste Annehmende erhält sämtliche Trümpfe und gibt gleich viele beliebige Karten zurück. Beide bilden eine Partei. Lehnt jeder ab, wird neu gegeben.</p><h3>5.1 Fünf Neunen</h3><p>Hat ein Spieler fünf Neunen auf der Hand und niemand meldet einen Vorbehalt oder ein Solo an, darf er die fünf Neunen offen auf den Tisch legen. Das Spiel endet sofort; es wird neu gegeben.</p><h3>5.2 Spaltarsch und Bockrunden</h3><p>Bei 120 zu 120 Augen endet das Spiel unentschieden. Beide Parteien erhalten null Spielpunkte, unabhängig von Ansagen und Sonderpunkten. In den drei nachfolgenden Spielen wird das vollständig errechnete Punktergebnis einschließlich Sonderpunkten jeweils verdoppelt. Beispiel: Aus 20 Punkten werden 40 Punkte.</p><h2>6. Punkte und Pott</h2><h3>6.1 Grundwertung</h3><p>Für den Sieg und jede weitere erreichte Ergebnisstufe zählt jeweils ein Punkt, auch ohne Ansagen: Sieg (Gegner unter 120 Augen) = 1 Punkt; Keine 90 = 2 Punkte; Keine 60 = 3 Punkte; Keine 30 = 4 Punkte; Schwarz (kein Stich) = 5 Punkte. Bei 120 zu 120 gilt 5.2.</p><h3>6.2 Ergebnisansagen und Verdopplung</h3><p>Jede erfüllte Ergebnisansage zählt zusätzlich zur erreichten Ergebnisstufe einen Punkt. Kontra verdoppelt die Summe, Re verdoppelt erneut. Beispiel ohne Ergebnisansagen: Keine 30 ergibt vier Punkte, mit Kontra acht, mit Kontra und Re 16 Punkte. Bei zusätzlich erfüllten Ergebnisansagen Keine 90, Keine 60 und Keine 30 ergeben sich sieben Punkte vor Verdopplung (vier Ergebnispunkte plus drei Ansagepunkte). Eine nicht erfüllte Ergebnisansage führt zum Spielverlust unabhängig von der Augenmehrheit. Nur Verlierer erhalten Negativpunkte in Höhe des Spielwerts; Gewinner und Geber erhalten null. Vorläufig gilt bei einer verfehlten Ergebnisansage mindestens ein Punkt je angesagter Stufe plus Grundpunkt, vor Verdopplung; bei beidseitig verfehlten Ansagen entscheidet die Augenmehrheit. Die genaue Wertung dieser Sonderfälle und die bisherige Zusatzwertung erfüllter Ansagen sind noch abzugleichen.</p><h3>6.3 Sonderpunkte</h3><p>Fuchs gefangen: 1 Punkt für ein gefangenes gegnerisches Ass der Trumpffarbe (im Normalspiel Karo-Ass; bei Farbsoli das jeweilige Farbass, siehe Prüfliste). Doppelkopf: 1 Punkt für einen Stich mit mindestens 40 Augen. Karlchen: 1 Punkt für den Gewinn des letzten Stichs mit einem Kreuz-Buben. Sonderpunkte gelten im Normalspiel und bei Farbsoli, nicht bei Buben-, Damen- oder Königssoli. Sie werden nach den Verdopplungen durch Kontra und Re addiert. Bei Bockrunden wird danach das gesamte Ergebnis verdoppelt.</p><h3>6.4 Pott</h3><p>Der Pott beginnt mit 100 Punkten und besteht aus zwei Hälften. Es gibt keine feste Spielanzahl. Sind die Schwellen erreicht, wird weitergespielt, bis alle Pflichtsoli der jeweiligen Hälfte erledigt sind. Erst nach Abschluss der zweiten Hälfte beginnt der nächste Pott. Die genaue Abzugs- und Abrechnungsformel ist noch nicht abschließend festgelegt.</p><h2>7. Prüfliste für unsere Doppelkopfrunde</h2><p>1. Fuchs beim Farbsolo: Gilt bei einem Farbsolo das Ass der jeweiligen Trumpffarbe ebenfalls als Fuchs und wird das Fangen dieses Asses mit einem Sonderpunkt gewertet?</p><p>2. Wie ist die Re-Frist bei einer Hochzeit? Muss Re unmittelbar nach dem Kontra des Hochzeitsspielers gesagt werden, also noch bevor die erste Karte gespielt wurde, oder ist ein Re auch zu einem späteren Zeitpunkt möglich?</p></article><details><summary>Vorläufige Regeln</summary>Re bei Hochzeit: normale Frist, Parteizugehörigkeit vorläufig. Nicht erfüllte Ergebnisansagen führen zum Spielverlust; die genaue Punktehöhe bleibt vorläufig. Pott: Abzug des absoluten Spielwerts; persönliche Abrechnung vorläufig. Überlappende Bockrunden werden angehängt. Fuchs beim Farbsolo: Farbass.</details><button onclick="showRules(false)">Zurück zur Startseite</button></section></main><dialog id="lastTrickDialog" aria-labelledby="lastTrickTitle"><h2 id="lastTrickTitle">Letzter Stich</h2><div id="lastTrickCards"></div><p id="lastTrickResult"></p><button onclick="$('lastTrickDialog').close()">Schließen</button></dialog><audio id="gameSpeech" preload="none"></audio><audio id="startMusic" preload="auto" loop crossorigin="anonymous" src="./Doppelkopf_Nachtlounge_mit_Ausklang.wav"></audio><script>
 function showRules(open){if(open)document.getElementById("startMusic").pause();else playStartMusic();document.getElementById("setup").hidden=open;document.getElementById("rules").hidden=!open;window.scrollTo(0,0)}
 
 const names=['Ingo','Urban','Berthold','Michael','Guido'],suits=['♣','♠','♥','♦'],ranks=['A','10','K','D','B','9'],points={A:11,10:10,K:4,D:3,B:2,9:0},solos=['Karo','Herz','Pik','Kreuz','Buben','Damen','König'],colors=['♦','♥','♠','♣'];const $=x=>document.getElementById(x);names.forEach(n=>$('who').add(new Option(n,n)));let dealer=-1,players,hands,me,turn,trick,round,waiting,history,party,solo,swine,owner,marriage,won,taken,ann,abs,mode,pott=100,half=0,done=[new Set(),new Set()],scores=Object.fromEntries(names.map(n=>[n,0])),games=0,phase,forced,choices,finished=false,bock=0,activeBock=false,callers=[],swineDeclined=false;
