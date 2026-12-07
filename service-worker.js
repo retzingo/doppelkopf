@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `doppelkopf:${scope.pathname}:`;
-const cacheName = `${cachePrefix}v14`;
+const cacheName = `${cachePrefix}v15`;
 const entry = new URL('index.html', scope).href;
 const music = new URL('Doppelkopf_Nachtlounge_mit_Ausklang.wav', scope).href;
 const assets = [
@@ -8,9 +8,10 @@ const assets = [
   'Kartenrunde.jpg',
   'Doppelkopf_Nachtlounge_mit_Ausklang.wav',
   'manifest.webmanifest',
-  'icon-192.png',
-  'icon-512.png',
-  'apple-touch-icon.png',
+  'favicon-v15.png',
+  'icon-192-v15.png',
+  'icon-512-v15.png',
+  'apple-touch-icon-v15.png',
 ].map(path => new URL(path, scope).href);
 
 self.addEventListener('install', event => {
