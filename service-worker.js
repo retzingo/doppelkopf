@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `doppelkopf:${scope.pathname}:`;
-const cacheName = `${cachePrefix}v12`;
+const cacheName = `${cachePrefix}v13`;
 const entry = new URL('index.html', scope).href;
 const music = new URL('Doppelkopf_Nachtlounge_mit_Ausklang.wav', scope).href;
 const assets = [
